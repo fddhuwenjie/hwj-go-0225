@@ -176,7 +176,9 @@ func (s *Service) Transfer(ticketID, fromEngineerID, toEngineerID string) (Ticke
 	if !engineerMatches(target, ticket, now) {
 		return Ticket{}, conflict("engineer_unavailable", "目标工程师当前不可用")
 	}
+	current := s.engineers[fromEngineerID]
 	target.ActiveTicketID = ticket.ID
+	current.ActiveTicketID = ""
 	ticket.AssignedEngineerID = target.ID
 	ticket.AssignedAt = timePtr(now)
 	return snapshotTicket(ticket, now), nil
