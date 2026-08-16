@@ -1,0 +1,9 @@
+.git
+.gitignore
+BUG_REPRO.md
+*harness*
+*.log
+coverage.out
+bin/
+dist/
+tmp/
