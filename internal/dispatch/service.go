@@ -217,7 +217,7 @@ func (s *Service) Resume(ticketID, engineerID string) (Ticket, error) {
 	if now.Before(*ticket.PausedAt) {
 		return Ticket{}, conflict("clock_reversed", "当前时间早于暂停时间")
 	}
-	ticket.AccumulatedPause += now.Sub(*ticket.PausedAt)
+	ticket.AccumulatedPause = now.Sub(*ticket.PausedAt)
 	ticket.PausedAt = nil
 	ticket.Status = StatusAccepted
 	return snapshotTicket(ticket, now), nil
