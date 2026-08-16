@@ -161,6 +161,10 @@ func (s *Service) Transfer(ticketID, fromEngineerID, toEngineerID string) (Ticke
 	if fromEngineerID == toEngineerID {
 		return Ticket{}, invalid("不能转派给当前工程师")
 	}
+	source := s.engineers[strings.TrimSpace(fromEngineerID)]
+	if source == nil {
+		return Ticket{}, notFound("engineer_not_found", "原工程师不存在")
+	}
 	target := s.engineers[strings.TrimSpace(toEngineerID)]
 	if target == nil {
 		return Ticket{}, notFound("engineer_not_found", "目标工程师不存在")
@@ -176,6 +180,7 @@ func (s *Service) Transfer(ticketID, fromEngineerID, toEngineerID string) (Ticke
 	if !engineerMatches(target, ticket, now) {
 		return Ticket{}, conflict("engineer_unavailable", "目标工程师当前不可用")
 	}
+	source.ActiveTicketID = ""
 	target.ActiveTicketID = ticket.ID
 	ticket.AssignedEngineerID = target.ID
 	ticket.AssignedAt = timePtr(now)
